@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TPD pe capitole</title>
+<meta name="theme-color" content="#13212e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TPD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and clear, for a dental student before the exam
+   IDEA a clinic-to-lab work ticket: each chapter a fișă, cabinet in blue, laborator in warm orange
+   PICTURE per chapter: prosthetic field drawing, procedure steppers, articulator ladder and arcon schematic
+   COLOUR white ground, deep ink header band, gingival pink accent, cabinet blue, laborator orange
+   TYPE Manrope 800 display + Inter text
+   LAYOUT header band with chapter chips; sticky tab row; each tab one working view. Phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#13212e,#e8eef3);--mut:light-dark(#566676,#a3b3c2);--line:light-dark(#e2e7ed,#27323c);--panel:light-dark(#f6f8fa,#161e26);--gum:light-dark(#c9365c,#f27b98);--soft:light-dark(#fdf0f3,#2a1720);--cl:light-dark(#1f5fa8,#78b1ee);--cls:light-dark(#eaf2fb,#14243a);--lab:light-dark(#b0500f,#f3a566);--labs:light-dark(#fdf1e7,#2e1e10);--ok:light-dark(#1d7a46,#6fd39a);--bad:light-dark(#b3261e,#ff8a80);--pri:light-dark(#13212e,#f27b98);--prt:light-dark(#ffffff,#1b0a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:#13212e;color:#f2f6f9;padding-top:max(22px,env(safe-area-inset-top,0px))}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;color:#b9c6d2;max-width:56ch}
+.meter{min-width:220px;flex:0 1 300px}
+.meter .bar{height:10px;border-radius:6px;background:#2b3a48;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:#f27b98;width:0;transition:width .4s}
+.meter small{display:block;color:#b9c6d2;margin-top:6px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 16px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid #33475a;background:transparent;color:#c9d5df;border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;min-height:40px;cursor:pointer;white-space:nowrap}
+.chip b{font-weight:600;color:#fff;margin-right:6px}
+.chip[aria-current=true]{background:#f27b98;border-color:#f27b98;color:#1b0a10}
+.chip[aria-current=true] b{color:#1b0a10}
+.chip:disabled{opacity:.5;cursor:default}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:4px;overflow-x:auto}
+.tabrow a{flex:none;padding:14px 14px 12px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;min-height:48px}
+.tabrow a[aria-current=page]{color:var(--ink);border-color:var(--gum)}
+a:focus-visible,button:focus-visible,input:focus-visible,.hs:focus-visible{outline:3px solid var(--cl);outline-offset:2px}
+main{padding-top:28px;padding-bottom:max(56px,env(safe-area-inset-bottom,0px))}
+section[data-v]{display:none}section[data-v].on{display:block}
+.lead{color:var(--mut);max-width:70ch;margin:8px 0 22px}
+h2{font-size:clamp(26px,3vw,34px)}
+.les{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;background:var(--bg)}
+.card h3{font-size:21px;display:flex;gap:10px;align-items:baseline}
+.card h3 span{color:var(--gum);font-size:17px;flex:none}
+.card p{margin:10px 0}
+.keys{margin:10px 0;padding:12px 14px 12px 32px;background:var(--panel);border-radius:10px}
+.keys li{margin:4px 0}
+.trap{border-left:4px solid var(--gum);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0 0;font-size:15px}
+.trap b{color:var(--gum)}
+.done{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:500;cursor:pointer;min-height:44px}
+.done input{width:22px;height:22px;accent-color:var(--gum)}
+.wide{grid-column:1/-1}
+.cls{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:22px;align-items:start}
+.clist{display:flex;flex-direction:column;gap:6px}
+.clist button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:500 15px Inter,sans-serif;min-height:48px;cursor:pointer}
+.clist button b{font:800 18px Manrope,sans-serif;color:var(--gum);width:22px;flex:none}
+.clist button[aria-pressed=true]{background:var(--soft);border-color:var(--gum)}
+#cmn h3{font-size:22px;margin-bottom:6px}#cmn p{color:var(--mut);margin:0 0 12px}#cmn p b{color:var(--ink)}
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--line)}
+.tree>ul{padding-left:0;border:0}
+.tree li{margin:8px 0;position:relative}
+.tree ul ul li::before{content:"";position:absolute;left:-22px;top:.8em;width:16px;border-top:2px solid var(--line)}
+.node{display:inline-block;padding:6px 12px;border-radius:8px;background:var(--panel);font-weight:600}
+.lvl0>.node{background:var(--soft);color:var(--gum)}
+.ex{color:var(--mut);margin-left:6px}
+.blk{margin-bottom:48px}
+.field{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+.svgbox{background:linear-gradient(#eef5fb,#fff6f8);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.svgbox svg{display:block;width:100%;height:auto}
+.hs{cursor:pointer}
+.hs circle{fill:#13212e;stroke:#fff;stroke-width:2}
+.hs text{fill:#fff;font:700 13px Inter,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.on circle{fill:#c9365c}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plist button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:15px/1.45 Inter,sans-serif;cursor:pointer;min-height:44px}
+.plist .n{flex:none;width:26px;height:26px;border-radius:50%;background:#13212e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.plist button[aria-pressed=true]{border-color:var(--gum);background:var(--soft)}
+.plist button[aria-pressed=true] .n{background:#c9365c}
+.plist small{display:block;color:var(--mut);margin-top:2px}
+.grp{font-weight:600;margin:14px 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px Inter,sans-serif;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--prt);border-color:var(--pri)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px}
+.lanes.one{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.lh{font:800 17px Manrope,sans-serif;padding:8px 12px;border-radius:10px}
+.lh.c{background:var(--cls);color:var(--cl)}.lh.t{background:var(--labs);color:var(--lab)}
+.st{border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;text-align:left;cursor:pointer;min-height:48px;display:flex;gap:10px;align-items:center}
+.st i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff}
+.st.c i{background:var(--cl)}.st.t i{background:var(--lab)}
+.st.l.c{grid-column:1}.st.l.t{grid-column:2}
+.st.on.c{border-color:var(--cl);background:var(--cls)}.st.on.t{border-color:var(--lab);background:var(--labs)}
+.st.past{opacity:.6}
+.detail{margin-top:18px;border-radius:14px;padding:18px 20px;border:1px solid var(--line);background:var(--panel)}
+.detail h3{font-size:22px;margin-top:2px}.detail p{margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 18px;font:600 15px Inter,sans-serif;min-height:44px;cursor:pointer}
+.btn.p{background:var(--pri);color:var(--prt);border-color:var(--pri)}
+.btn:disabled{opacity:.45;cursor:default}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:14px;border-top:4px solid var(--gum)}
+.nums b{display:block;font:800 clamp(22px,2.4vw,27px)/1.15 Manrope,sans-serif}
+.nums span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.bars{display:flex;flex-direction:column;gap:10px;max-width:780px}
+.br{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:12px;align-items:center}
+.br span{font-weight:600}
+.tr{height:22px;background:var(--panel);border-radius:6px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--cl);border-radius:6px;transition:width .4s}
+.br b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:6.5em}
+.br small{color:var(--mut);font-weight:500;margin-left:6px}
+.ladder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.rungs{display:flex;flex-direction:column;gap:8px}
+.rungs button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font:600 16px Inter,sans-serif;cursor:pointer;min-height:56px;margin-left:calc(var(--lv)*5%)}
+.rungs b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--gum);font:800 16px Manrope,sans-serif}
+.rungs small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.rungs button[aria-pressed=true]{border-color:var(--gum);background:var(--soft)}
+.rungs button[aria-pressed=true] b{background:var(--gum);color:#fff}
+.ladder .detail{margin-top:0}
+.arc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.arc figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.arc figcaption{padding:12px 14px;font-size:15px;color:var(--mut)}
+.arc figcaption b{display:block;color:var(--ink);font:800 19px Manrope,sans-serif;margin-bottom:2px}
+.ab{background:var(--panel)}.ab svg{display:block;width:100%;height:auto}
+.lb{fill:var(--mut);font:500 13px Inter,sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:start}
+.flash{min-height:260px;border-radius:18px;border:2px solid var(--line);background:var(--bg);padding:28px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;width:100%;text-align:left;color:var(--ink);font:inherit}
+.flash .q{font:800 clamp(22px,2.8vw,30px)/1.2 Manrope,sans-serif}
+.flash .a{font-size:18px;margin-top:4px}
+.flash.back{border-color:var(--gum);background:var(--soft)}
+.flash small{color:var(--mut);margin-top:16px;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font:800 28px Manrope,sans-serif}
+.stat span{font-size:14px;color:var(--mut)}
+.qq{font:800 clamp(21px,2.6vw,27px)/1.25 Manrope,sans-serif;margin:6px 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;text-align:left;font:500 16px Inter,sans-serif;cursor:pointer;min-height:48px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px}
+.qbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.qbar i{display:block;height:100%;background:var(--gum)}
+.mut{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+@media(max-width:820px){.les,.cls,.field,.two,.ladder{grid-template-columns:minmax(0,1fr)}.clist{flex-direction:row;flex-wrap:wrap}.clist button{flex:1 1 160px}.rungs button{margin-left:0}}
+@media(max-width:560px){.arc{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr) auto}.br .tr{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div><h1 id="chTitle">TPD</h1><p id="chSub"></p></div>
+   <div class="meter" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptxt">Progres capitol: 0%</small></div>
+  </div>
+  <div class="chips" id="chips" aria-label="Capitole"></div>
+ </div>
+</header>
+<nav class="tabs band" aria-label="Moduri de învățare"><div class="wrap tabrow" id="tabs">
+ <a data-t="invata" href="#c1-invata">Învață</a><a data-t="harti" href="#c1-harti">Hărți</a><a data-t="scheme" href="#c1-scheme">Scheme</a><a data-t="carduri" href="#c1-carduri">Flashcards</a><a data-t="test" href="#c1-test">Test</a>
+</div></nav>
+<main class="band"><div class="wrap">
+<section data-v="invata">
+ <h2>Capitolul pe înțelesul tuturor</h2>
+ <p class="lead">Fiecare lecție: explicația pe scurt, ce trebuie să reții și capcana tipică de la examen. Bifează „Am înțeles” ca să-ți urmărești progresul.</p>
+ <div class="les" id="lessons"></div>
+</section>
+<section data-v="harti">
+ <h2>Hărți și clasificări</h2>
+ <p class="lead">Alege o hartă și urmărește ramurile. Exemplele de lângă ramuri sunt cele care se cer la grile.</p>
+ <div class="cls"><div class="clist" id="clist"></div><div><div id="cmn"></div><div class="tree" id="tree"></div></div></div>
+</section>
+<section data-v="scheme"><div id="schemes"></div></section>
+<section data-v="carduri">
+ <h2>Flashcards</h2>
+ <p class="lead">Citește întrebarea, răspunde în gând, atinge cardul ca să-l întorci. Cardurile marcate „Mai repet” revin la final.</p>
+ <div class="two">
+  <div><button class="flash" id="fc" aria-live="polite"></button>
+   <div class="row"><button class="btn" id="fbad">Mai repet</button><button class="btn p" id="fgood">Știu</button><button class="btn" id="freset">De la capăt</button></div></div>
+  <div class="stat"><div><b id="fs1">0</b><span>rămase</span></div><div><b id="fs2">0</b><span>știute</span></div><div><b id="fs3">0</b><span>de repetat</span></div></div>
+ </div>
+</section>
+<section data-v="test">
+ <h2>Test grilă</h2>
+ <p class="lead">Un singur răspuns corect. După fiecare întrebare vezi explicația. Cel mai bun scor se salvează pe acest dispozitiv.</p>
+ <div class="two"><div id="quiz"></div><div class="stat"><div><b id="qs1">0</b><span>corecte</span></div><div><b id="qs2">0</b><span>greșite</span></div><div><b id="qs3">–</b><span>cel mai bun scor</span></div></div></div>
+</section>
+</div></main>
+<footer class="band"><div class="wrap">După „Tehnologia protezelor dentare, vol. I – Proteze unidentare”, Negruțiu și colab., UMF „Victor Babeș” Timișoara, 2005. Explicațiile și trucurile de memorare sunt simplificări pentru învățat; la examen contează textul cărții.</div></footer>
+<script>
+const DATA=[
+{n:1,t:'Protezele dentare',sub:'Definiție, clasificări, câmpul protetic și etapele clinico-tehnice.',
+lessons:[
+{n:'1',t:'Ce este protezarea fixă',w:1,p:'Protezarea fixă este ramura proteticii care <b>repară dinții cu leziuni coronare</b> și <b>reface arcadele întrerupte</b>. Piesele se fac <b>în afara gurii</b> (din metal, polimeri, compozite, ceramică sau combinații) și pacientul <b>nu le poate scoate</b> singur.',k:['Două scopuri: restaurarea dinților + refacerea continuității arcadei','Materiale: metal, polimeri, compozite, ceramică și combinații (metalo-polimeri, metalo-ceramică, metalo-compozite)','Calitatea depinde de medic (plan de tratament, cunoștințe, îndemânare) și de pacient (teren, reactivitate)'],tr:'„Fix” înseamnă că <b>pacientul</b> nu o poate îndepărta. O proteză bine făcută devine „parte” din ADM; una greșită aduce disconfort și iatrogenii.'},
+{n:'1.1',t:'Definiție',p:'Protezele ADM sunt <b>corpuri fizice din materiale aloplastice</b> (metale, ceramică, polimeri) care se inseră pe un <b>câmp protetic</b> ca să restaureze <b>morfologic și funcțional</b> țesuturi modificate patologic sau pierdute.',k:['De ce sunt apreciate cele fixe: volum apropiat de țesuturile înlocuite, stau fixe tot timpul, transmit forțele masticatorii <b>dento-parodontal</b> sau <b>implanto-osos</b>','Protezele unidentare reconstituie, acoperă sau substituie coroana dentară','Pot fi și elemente de agregare în punți sau de ancorare și sprijin pentru protezele mobilizabile'],tr:'Cuvinte-cheie în definiție, de memorat exact: <b>aloplastice · câmp protetic · morfologic și funcțional</b>.'},
+{n:'1.2',t:'Clasificare – privire de ansamblu',p:'Protezele se sortează după <b>șase criterii</b>. Fiecare răspunde la altă întrebare: <i>unde se prinde? cât reface? cum se face? pentru ce afecțiune? din ce e? (la punți) cum e construită?</i>',k:['A – tipul de agregare','B – volumul de țesuturi dure restaurate','C – tehnologia de realizare (tradițională / modernă)','D – indicațiile terapeutice','E – materialul','F – punțile, după Körber (7 subcriterii)'],tr:'Același obiect apare în mai multe clasificări: coroana de substituție e „radiculară” la A și „înlocuire totală a coroanei” la B. Vezi tabul Hărți.'},
+{n:'1.3',t:'Câmpul protetic',p:'Tot ce „atinge” proteza. La o proteză unidentară sunt <b>trei componente</b>: dintele cu parodonțiul lui, antagoniștii și vecinii.',k:['Suportul dento-parodontal: dintele afectat + țesuturile parodontale de susținere și acoperire','Dinții antagoniști: prin relații ocluzale statice și dinamice','Dinții vecini: prin ariile de contact','La punți se adaugă mucoasa crestei alveolare din breșă'],tr:'Mucoasa crestei <b>nu</b> face parte din câmpul protetic al unei proteze unidentare, doar al punții.'},
+{n:'1.4',t:'Etapele clinico-tehnice',p:'Proteza se face <b>alternând</b>: etapele clinice în cabinet, etapele tehnice în laborator. Ordinea exactă depinde de tipul protezei și de material.',k:['Clinic: amprentă → relații intermaxilare → verificarea machetei → verificarea protezei → inserare','Tehnic: model → (uneori) machetă → (uneori) proteză de probă → proteza finită','Soluția aleasă se potrivește cu experiența echipei și cu dotarea cabinetului și laboratorului','Scop final: restaurare exactă, integrată morfologic și funcțional, fără iatrogenii'],tr:'Ierarhia deciziilor merge <b>de la cabinet spre laborator</b>, dar asta nu înseamnă că greșește doar tehnicianul.'}
+],
+maps:[
+{k:'A',t:'Tipul de agregare',m:'Ordinea ramurilor: <b>C</b>oronară, <b>R</b>adiculară, <b>M</b>ixtă, <b>A</b>dezivă, <b>I</b>mplantară — „<b>C</b>ine <b>R</b>ade <b>M</b>ai <b>A</b>re <b>I</b>dei”.',tr:[['Coronară',[['intracoronară','inlay'],['extracoronară',[['parțială','fațete, coroane parțiale, elemente de agregare adezive'],['totală','coroane de înveliș']]],['intra-extracoronară','onlay']]],['Radiculară','canal + suprafață radiculară: coroane de substituție, DCR-uri din laborator'],['Mixtă corono-radiculară',[['în canalul radicular','pinlay'],['parțial la segmentul coronar păstrat','pinledge']]],['Adezivă','fațetele vestibulare'],['Implantară','']]},
+{k:'B',t:'Volumul de țesuturi dure restaurate',m:'Scară crescătoare: <b>puțin → mai mult → mult → tot</b>.',tr:[['a) volum relativ redus','incrustații de diferite tipuri'],['b) pierderi mai mari / anomalii de formă','fațete (laminates, veneers), coroane parțiale'],['c) pierderi considerabile','coroane parțiale și de înveliș'],['d) înlocuire totală a coroanei','coroane de substituție, prinse prin pivot radicular']]},
+{k:'C',t:'Tehnologia de realizare',m:'Polimerizarea <b>liniară</b> e tradițională, cea <b>reticulară</b> e modernă. Galvanizare, sinterizare, electroeroziune = moderne.',tr:[['Tradiționale',[['ambutisare',''],['turnare',''],['coacere','arderi succesive'],['polimerizare liniară','la rece · la cald · la cald și presiune · la rece și la cald']]],['Moderne',[['polimerizare reticulară',[['la cald și presiune',''],['curenți de aer cald',''],['fotochimică','în condiții atmosferice · atmosferic apoi vid · atmosferic apoi căldură + lumină']]],['galvanizare',''],['sinterizare',''],['electroeroziune','']]]]},
+{k:'D',t:'Indicațiile terapeutice',m:'Cinci scopuri: <b>tratează</b> coroana, <b>corectează</b> anomalii, <b>pregătește</b> (preprotetic), <b>imobilizează</b>, <b>agregă</b>.',tr:[['Terapia afecțiunilor coroanelor',[['distrucții coronare prin complicații ale cariilor',''],['obturații voluminoase cu pereți de smalț subțiri / subminați',''],['uzură dentară',''],['traumatisme',''],['distrofii primare sau secundare','']]],['Corecția anomaliilor','de formă, volum, poziție sau discromii'],['Tratamente preprotetice',''],['Imobilizarea dinților',''],['Elemente de agregare','']]},
+{k:'E',t:'Materialul',m:'Trei „pure” + trei „metalo-…” + integral ceramice.',tr:[['Metalice',''],['Polimerice',''],['Materiale compozite',''],['Metalo-ceramice',''],['Metalo-polimerice','acrilice'],['Metalo-compozite',''],['Integral ceramice','']]},
+{k:'F',t:'Punțile, după Körber',m:'7 subcriterii: <b>pilieri · topografie · fixare · fizionomie · intermediar-creastă · schelet · stâlpi + zone</b>.',tr:[['1. Relația cu pilierii',[['intercalate','sprijin la ambele capete'],['cu extensie','sprijin la un capăt, în consolă'],['continue','peste mai multe breșe – punte totală']]],['2. Zona topografică','maxilar / mandibulă · laterală · frontală'],['3. Modul de fixare',[['la dinți naturali restanți',''],['la stâlpi implantari',''],['mobilizabile','telescopate · prin coroane de substituție · culisare matrice-patrice'],['demontabile','de obicei cu șuruburi']]],['4. Fizionomie','nefizionomice · imită total cromatica · imită parțial'],['5. Intermediar față de creastă',[['cu atingerea crestei','șea, semișea, tangentă, punctiform'],['la distanță','suspendate']]],['6. Construcția scheletului metalic','masive · scheletizate (armate)'],['7. Relația cu stâlpii și zonele','intercalată uni-/bilaterală, frontală, latero-frontală, continuă latero-fronto-laterală, intercalate latero-fronto-laterale, mobilizabile latero-fronto-laterale (cu șea extinsă distal)']]}
+],
+w:[
+{type:'field',t:'Câmpul protetic (1.3)',lead:'Totalitatea țesuturilor sistemului stomatognat care au raporturi cu piesa protetică. Atinge un număr pe desen sau în listă.'},
+{type:'steps',t:'Etapele clinico-tehnice (1.4)',lead:'Ordinea vine din schema cărții; explicațiile scurte ale pașilor sunt simplificări pentru învățat.',sets:[{name:'Proteza fixă',lanes:1,s:[
+['c','Amprenta','Medicul copiază în negativ câmpul protetic pregătit (capitolul 2).'],
+['t','Modelul','Tehnicianul toarnă amprenta și obține copia pozitivă pe care lucrează.'],
+['c','Relațiile intermaxilare','Medicul înregistrează raportul dintre arcade, ca modelele să fie montate corect în simulator (capitolul 3).'],
+['t','Macheta – uneori','Tehnicianul modelează forma viitoarei piese; nu toate protezele trec prin această etapă.'],
+['c','Verificarea machetei','Macheta se controlează clinic înainte să devină piesă definitivă.'],
+['t','Proteza – uneori','Macheta e transformată în materialul final, pentru probă clinică.'],
+['c','Verificarea protezei','Se verifică în gură adaptarea, ocluzia, contactele și aspectul.'],
+['t','Proteza finită','Tehnicianul face corecturile și finisarea finală.'],
+['c','Inserarea în cavitatea bucală','Medicul fixează definitiv proteza. Ciclul se închide în cabinet.']]}],note:'<b>De reținut:</b> reușita aparține în egală măsură medicului și tehnicianului; deciziile se ierarhizează dinspre cabinet spre laborator; erorile clinice semnalate de tehnician pe model se remediază prompt.'}
+],
+cards:[
+['Definiția protezelor ADM','Corpuri fizice din materiale aloplastice, inserate pe un câmp protetic, care restaurează morfologic și funcțional țesuturi modificate patologic sau pierdute.'],
+['Ce face protezarea fixă (2 scopuri)?','Restaurează dinții cu leziuni coronare și reface continuitatea arcadelor întrerupte.'],
+['Cum transmit forțele protezele fixe?','Dento-parodontal sau implanto-osos.'],
+['Inlay – ce tip de agregare?','Intracoronară.'],
+['Onlay – ce tip de agregare?','Intra-extracoronară.'],
+['Agregare extracoronară parțială – exemple','Fațete, coroane parțiale, elemente de agregare adezive.'],
+['Agregare extracoronară totală','Coroanele de înveliș.'],
+['Pinlay vs pinledge','Ambele: agregare mixtă corono-radiculară. Pinlay – în canalul radicular; pinledge – parțial la segmentul coronar păstrat.'],
+['Fațetele vestibulare – agregare','Adezivă.'],
+['Restaurări cu volum redus de țesut','Incrustațiile.'],
+['Coroana de substituție','Înlocuiește coroana în totalitate; se agregă prin pivot radicular (agregare radiculară).'],
+['Tehnologii tradiționale','Ambutisare, turnare, coacere (arderi succesive), polimerizare liniară.'],
+['Tehnologii moderne','Polimerizare reticulară, galvanizare, sinterizare, electroeroziune.'],
+['Körber – după relația cu pilierii','Intercalate, cu extensie (în consolă), continue (punte totală).'],
+['Intermediar la distanță de creastă','Punte suspendată.'],
+['Intermediar cu atingerea crestei – forme','Șea, semișea, tangentă, punctiform.'],
+['Câmpul protetic unidentar – 3 componente','Suportul dento-parodontal, dinții antagoniști, dinții vecini.'],
+['Ce se adaugă la câmpul protetic al unei punți?','Mucoasa crestei alveolare din breșa edentată.'],
+['Unde se desfășoară etapele clinice / tehnice?','Clinice în cabinet, tehnice în laboratorul de tehnică dentară.'],
+['Sensul ierarhizării deciziilor','Dinspre cabinet către laborator.']
+],
+quiz:[
+['Ce le deosebește esențial pe protezele fixe?',['Se confecționează în cavitatea bucală','Nu pot fi îndepărtate din gură de către pacient','Se fac numai din metal','Transmit forțele doar prin mucoasă'],1,'Piese confecționate în afara gurii, pe care pacientul nu le poate deplasa din cavitatea bucală.'],
+['Materialele aloplastice din definiția protezelor ADM sunt:',['Os autolog și cartilaj','Metale, ceramică, polimeri','Doar compozite','Gips și ceară'],1,'Definiția 1.1 enumeră metale, ceramică, polimeri.'],
+['Protezele fixe transmit forțele masticatorii:',['Muco-osos','Dento-parodontal sau implanto-osos','Doar implanto-osos','Prin mucoasa crestei'],1,'Unul dintre motivele pentru care sunt preferate de pacienți.'],
+['Inlay-ul are agregare:',['Intracoronară','Extracoronară totală','Radiculară','Intra-extracoronară'],0,'Inlay = intracoronar; onlay = intra-extracoronar.'],
+['Onlay-ul are agregare:',['Intracoronară','Adezivă','Intra-extracoronară','Implantară'],2,'Onlay combină componenta intra- și extracoronară.'],
+['Pinlay-ul aparține grupei cu agregare:',['Coronară','Mixtă corono-radiculară','Adezivă','Implantară'],1,'Pinlay – în canalul radicular; pinledge – parțial la segmentul coronar păstrat.'],
+['Fațetele vestibulare sunt proteze unidentare cu agregare:',['Radiculară','Adezivă','Intracoronară','Mixtă'],1,'Clasificarea A, punctul d.'],
+['Ce reconstituie un volum relativ redus de țesuturi dure?',['Coroanele de substituție','Coroanele de înveliș','Incrustațiile','Punțile'],2,'Clasificarea B: volumul crește de la incrustații spre coroana de substituție.'],
+['Care dintre următoarele este o tehnologie modernă?',['Ambutisarea','Turnarea','Coacerea','Sinterizarea'],3,'Moderne: polimerizare reticulară, galvanizare, sinterizare, electroeroziune.'],
+['Polimerizarea liniară la cald și presiune este o tehnologie:',['Tradițională','Modernă','Galvanică','Nu există'],0,'Polimerizarea liniară (în toate variantele) e tradițională; reticulară = modernă.'],
+['După Körber, puntea susținută doar la un capăt, în consolă, este:',['Intercalată','Continuă','Cu extensie','Suspendată'],2,'Relația cu pilierii: intercalate, cu extensie, continue.'],
+['Intermediarul aflat la distanță de creastă definește puntea:',['În șea','Tangentă','Suspendată','Punctiformă'],2,'Șea, semișea, tangentă, punctiform = cu atingerea crestei.'],
+['NU face parte din câmpul protetic al unei proteze unidentare:',['Dinții antagoniști','Dinții vecini','Mucoasa crestei alveolare din breșă','Parodonțiul dintelui afectat'],2,'Mucoasa crestei se adaugă doar la punți.'],
+['Dinții vecini intră în relație cu proteza prin:',['Relații ocluzale dinamice','Ariile de contact','Pivotul radicular','Fața mucozală'],1,'Antagoniștii – relații ocluzale; vecinii – arii de contact.'],
+['Prima etapă clinică în schema din carte este:',['Modelul','Amprenta','Macheta','Relațiile intermaxilare'],1,'Amprenta (clinic) → modelul (tehnic) → relații intermaxilare (clinic)…'],
+['Ierarhizarea deciziilor în echipa medic–tehnician se face:',['Dinspre laborator spre cabinet','Dinspre cabinet spre laborator','Egal, fără ierarhie','Doar de tehnician'],1,'Cu încredere reciprocă; erorile clinice semnalate de tehnician pe model se remediază prompt.']
+]},
+
+{n:2,t:'Amprenta și modelul',sub:'Cum copiezi câmpul protetic în negativ (amprenta) și apoi în pozitiv (modelul).',
+lessons:[
+{n:'2.1',t:'Amprenta: definiție și condiții',p:'Amprenta este <b>copia negativă</b> a câmpului protetic: înregistrează preparațiile cât mai fidel și raporturile lor cu <b>parodonțiul, dinții vecini și antagoniștii</b>.',k:['Câmpul amprentat trebuie să fie cât mai ferm','Obiectul amprentat nu-și schimbă forma în timpul manoperei','Materialul e plastic în timpul amprentării și nu revine la forma inițială','Materialul păstrează forma prin creșterea consistenței = <b>priza</b> (proces exclusiv chimic, durată variabilă)','Scopuri: modele de <b>lucru</b>, de <b>studiu</b>, <b>document</b> (medico-legal), <b>duplicat</b>'],tr:'Priza este un proces <b>exclusiv chimic</b>. Modelul document e și <b>document medico-legal</b>.'},
+{n:'2.1',t:'Tehnici de amprentare',p:'Trei familii: <b>convențională</b> (cu material de amprentă), <b>mecanică / mecano-electronică</b> (profilometre) și <b>optoelectronică</b> (lumină). Convențională domină și azi.',k:['Convențională directă: macheta se face direct în gura pacientului','Convențională indirectă: materiale de amprentă în linguri standard sau individuale','Mecanică: datele merg <b>direct</b> la un dispozitiv de frezare; mecano-electronică: <b>indirect</b>, la computer','Optoelectronică: folosește proprietățile ondulatorii și fotonice ale luminii'],tr:'Profilometrul urmărește suprafața <b>machetei</b>. Direct → freză = mecanică; indirect → computer = mecano-electronică.'},
+{n:'2.1',t:'Materialele de amprentă',p:'Clasificarea „cea mai corectă” e după <b>consistența materialului după amprentare</b>: rigide/semirigide sau elastice, fiecare reversibile sau ireversibile.',k:['Rigide ireversibile: gipsuri, polimeri acrilici, paste ZOE; reversibile (termoplastice): stents, gutapercă, ceruri, bucloplastice','Elastice reversibile: agar-agar; ireversibile: alginate, elastomeri (polisulfuri, siliconi de adiție/condensare, polieteri), poliuretandimetilacrilați','Azi se folosesc aproape doar elastice; preferați: <b>siliconii de adiție și polieterii</b> (detalii fine, stabili mult timp, se pot turna mai multe modele)'],tr:'Gipsurile, cerurile și stents-urile sunt „trecutul” protezării fixe, contemporane cu amprenta în <b>inel de cupru</b>.'},
+{n:'2.1',t:'Portamprente și tipuri de amprente',p:'Materialul se duce pe câmp cu o <b>portamprentă</b> (lingură). Cele standard nu dau o grosime uniformă de material, de aceea s-au introdus cele <b>individuale</b>.',k:['Standard: industriale, diferite mărimi, maxilar/mandibulă','Individuale: făcute în laborator din RA autopolimerizabile, rășini termoplastice sau fotopolimerizabile','Grosime optimă de material <b>2–3 mm</b> (deci spațiu lingură–dinți 2–3 mm); polieterii cer <b>5–6 mm</b>','Amprentă <b>segmentară</b> (hemiarcadă, 2–3 timpi: T1 unitară, T2 de situație) vs <b>globală</b> (arcadă întreagă, 3, 2 sau 1 timp)','Criterii de alegere: fidelitate, timp disponibil, stabilitate dimensională, particularitățile câmpului și ale protezei, păstrarea și turnarea repetată, metodele de realizare a modelului'],tr:'Excepția de la regula 2–3 mm: <b>polieterii</b>, 5–6 mm.'},
+{n:'2.1',t:'Tehnici: un timp și doi timpi',w:1,p:'<b>Monofazică</b>: un material, o consistență. <b>Bifazică (dublul amestec)</b>: chitos în lingură + fluid injectat pe câmp în același timp; fac priză simultan. <b>În doi timpi (corectare / spălare)</b>: întâi chitosul, apoi un strat subțire de fluid.',k:['Monofazica cu alginat: modele de studiu, documentare, preliminare și pentru arcada antagonistă','Dublul amestec: lingura stă ~5 minute; priza simultană evită deformarea elastică a chitosului de către fluid → tensiuni interne mici, exactitate mare','Spălare: se creează un spațiu de <b>1–2 mm</b> între preparații și chitos (tifon/folie, bascularea lingurii sau deretentivizare cu bisturiu + canale de evacuare)','Spălarea e foarte fidelă: modificările dimensionale apar mai ales în primul timp, iar fluidul e în strat foarte subțire','Alte amprente în doi timpi, rar folosite azi: rigid-elastică și termoplastică în inel de cupru'],tr:'Nu confunda: <b>dublul amestec = un singur timp</b> (bifazic), <b>spălarea = doi timpi</b>.'},
+{n:'2.1',t:'Amprenta optică',p:'Înlocuiește modelul clasic cu unul <b>virtual</b>, folosit la piese realizate prin <b>CAD/CAM</b>. Elimină parțial (tehnica indirectă) sau total (tehnica directă) materialul de amprentă.',k:['Camera: o sursă de unde + un senzor digital <b>CCD</b> (celule fotosensibile → matrice de sarcini electrice → imagine digitală)','Durează cel mult <b>30 s</b>, față de 5–10 min la amprenta clasică','Datele se stochează, se pot trimite prin internet la centre de frezare și se reproduc oricând','Evită problemele materialelor: variații dimensionale, îmbătrânire, păstrare limitată, manipulare dificilă'],tr:'Optică <b>directă</b> = fără niciun material de amprentă; <b>indirectă</b> = parțial.'},
+{n:'2.2',t:'Modelul: definiție și condiții',p:'Modelul este <b>copia fidelă, pozitivă</b> a câmpului protetic, de regulă un corp fizic din material dur (model tradițional, analog). Există și <b>modele virtuale</b>, vizibile doar pe monitor.',k:['Tipuri: de studiu/document, de lucru (pe el se face piesa), duplicat','Orice model fizic = <b>modelul propriu-zis + soclul</b>','Materialul de model trebuie să compenseze contracția amprentei printr-o dilatare corespunzătoare','Condiții <b>esențiale</b>: exactitate dimensională, reproducerea fidelă a detaliilor, duritatea suprafeței (rezistență la abrazie)','Condiții <b>utile</b>: manipulare ușoară, confecționare rapidă, compatibilitate cu materialul de amprentă'],tr:'Compatibilitatea amprentă–model e <b>mecanică</b> (nu amalgam în amprente elastice), <b>fizică</b> (volum, temperatură) și <b>chimică</b> (gipsul nu face priză pe materiale cu <b>borax</b>).'},
+{n:'2.2.1',t:'Modele monobloc',p:'Bonturile fac <b>corp comun cu soclul</b>. Se toarnă gips dur sau extradur în amprentă. Se folosesc tot mai rar, mai ales pentru <b>arcadele antagoniste</b>.',k:['Gipsul se toarnă pe masa vibratoare: de la marginea amprentei mandibulare, respectiv din centrul celei maxilare','Priza gipsului: 20–30 minute','Soclul se face cu un conformator (specific ocluzorului/articulatorului)','Uscare în cuptor 30–60 minute la 200°C, apoi fixare în ocluzor sau articulator'],tr:'„Monobloc” = bonturi <b>fixe</b>. Pentru lucru pe fețele proximale se preferă bonturile mobilizabile.'},
+{n:'2.2.2',t:'Modele cu bonturi mobilizabile',p:'Bontul se scoate din model, deci tehnicianul are <b>acces ușor la fețele proximale</b> și vizibilitate bună. Francezii îl numesc <b>model pozitiv unitar (MU)</b>.',k:['Cu pin: metoda uzuală (dowel), Pindex, Zeiser, Kiefer','Fără pin: Crack-Wafer, Di-Lock, System-Tray, Model-Split, Zack, Accu-Trac, High-Tech','Model Tray (~25 de ani pe piață): de 3–4 ori mai rapid decât sistemele cu pin; conformatorul păstrează zona palatinală/linguală și controlează expansiunea gipsului','Kiefer: la mandibulă expansiunea centrală e o cincime din cea periferică; la maxilar cea periferică e de trei ori mai mare'],tr:'Pinurile multiple trebuie să fie <b>paralele</b> între ele. Priza gipsului poate deplasa bonturile mobile (Marxkors, Danner).'}
+],
+maps:[
+{k:'1',t:'Materialele de amprentă',m:'Întrebarea-cheie: cum e materialul <b>după</b> amprentare? Rigid sau elastic, apoi reversibil sau nu.',tr:[['A. Rigide și semirigide',[['ireversibile','gipsuri, polimeri acrilici, paste ZOE'],['reversibile (termoplastice)','compounduri stents, gutapercă, ceruri, materiale bucloplastice']]],['B. Elastice',[['reversibile','hidrocoloizi reversibili (agar-agar)'],['ireversibile',[['hidrocoloizi ireversibili','alginate'],['elastomeri de sinteză','polisulfuri; siliconi de adiție și de condensare; polieteri'],['poliuretandimetilacrilați','']]]]]]},
+{k:'2',t:'Tehnicile de amprentare',m:'Trei familii de tehnici, apoi împărțirea după numărul de timpi.',tr:[['Convențională',[['directă','macheta direct în cavitatea bucală'],['indirectă','materiale în portamprente standard sau individuale']]],['Mecanică / mecano-electronică',[['mecanică','date direct la freză'],['mecano-electronică','date indirect, la computer']]],['Optoelectronică','lumină, cameră cu senzor CCD, CAD/CAM'],['Într-un timp',[['monofazică','un material, o consistență'],['bifazică (dublul amestec)','chitos + fluid, priză simultană']]],['În doi timpi',[['de corectare (spălare)','chitos, apoi fluid în strat subțire'],['rigid-elastică','rar'],['termoplastică în inel de cupru','rar']]]]},
+{k:'3',t:'Modelele – după material',m:'Gipsuri, cimenturi, metale, polimeri, compozite, siliconi.',tr:[['Gipsuri',[['dure','clasa III DIN 13911'],['extradure','clasa IV DIN 13911 (Extrahart, Stone)']]],['Cimenturi',''],['Metale',[['depuse galvanic',''],['aliaje ușor fuzibile',''],['aliaje topite și pulverizate',''],['amalgame','']]],['Polimeri','rășini acrilice, poliuretanice, epoxidice cu umpluturi anorganice, epiminice'],['Materiale compozite',''],['Siliconi','']]},
+{k:'4',t:'Modelele – tehnologie, bont, destinație',m:'Trei criterii scurte: cum se face, se scoate bontul sau nu, la ce folosește.',tr:[['B. Tehnologia',[['turnate','gipsuri, mase plastice, aliaje ușor fuzibile'],['îndesate','cimenturi (FOZ, silicat), amalgame'],['galvanizate, pulverizate','metale/aliaje'],['prin ardere','mase ceramice']]],['C. Bontul',[['bonturi fixe','monobloc'],['bonturi mobilizabile','cu pin sau fără pin']]],['D. Destinația',[['document',''],['de studiu și diagnostic',''],['de lucru','cu bonturi fixe sau mobilizabile'],['duplicat','']]]]},
+{k:'5',t:'Condițiile materialului de model',m:'Zece condiții ideale. Truc: <b>formă, fidelitate, plasticitate, priză, consistență, rezistență, suprafață, corecții, chimie, prelucrare</b>.',tr:[['1. stabilitatea formei și a volumului',''],['2. exactitatea (fidelitatea)',''],['3. plasticitatea inițială',''],['4. timp de priză convenabil',''],['5. consistența',''],['6. rezistență la rupere, presiune și abrazie',''],['7. calitatea suprafețelor',''],['8. posibilități de corecție / adăugare',''],['9. stabilitate chimică',''],['10. prelucrabilitate ușoară','']]}
+],
+w:[
+{type:'nums',t:'Cifre de reținut',lead:'Numerele care apar cel mai des în grile.',items:[['2–3 mm','grosimea optimă a materialului (spațiul lingură–dinți)'],['5–6 mm','spațiul necesar la polieteri'],['1 min / 35–45 s','spatularea alginatului: priză normală / rapidă'],['+2 min','menținerea amprentei de alginat după priză'],['2 min','uscarea adezivului pe portamprentă'],['≈5 min','lingura pe câmp, la dublul amestec'],['1–2 mm','spațiul pentru fluid, la amprenta de spălare'],['30 s','durata maximă a amprentei optice (clasica: 5–10 min)'],['20–30 min','priza gipsului'],['30–60 min, 200°C','uscarea modelului monobloc'],['13 mm','până unde se centrează pinul față de marginea incizală'],['3–4 mm','gipsul extradur peste marginile amprentei; diametrul tijei de reperare'],['3–4×','Model Tray, mai rapid decât sistemele cu pin'],['clasa IV','gips extradur, DIN 13911']]},
+{type:'steps',t:'Proceduri pas cu pas',lead:'Alege procedura și parcurge pașii. Sunt cei din carte, reformulați scurt.',sets:[
+{name:'Alginat (monofazică)',s:[['','Măsori arcada','Cu un compas măsori lățimea arcadei și alegi portamprenta standard potrivită.'],['','Prepari alginatul','Dozezi pulberea și apa după producător; spatulezi frecând de pereții bolului 1 minut (priză normală) sau 35–45 s (priză rapidă). Pasta e cremoasă, netedă, nu cade de pe spatulă.'],['','Încarci lingura repede','Materialul se pune în zonele posterioare și se împinge spre anterior; netezești cu degetele umezite.'],['','Inserezi și menții','Lingura se ține ferm, fără compresiune, până la priza finală și încă 2 minute după.'],['','Îndepărtezi','Cu o mișcare precisă.'],['','Speli, dezinfectezi, usuci, torni','Apă curentă pentru salivă și sânge, dezinfectant specific, apoi turnarea modelului. Dacă nu torni imediat: mediu umed, în cutie cu capac, nu cu fața în jos.']]},
+{name:'Dublul amestec',s:[['','Adeziv pe portamprentă','Pensulezi lingura standard cu adeziv universal și lași 2 minute la uscat.'],['','Firele de retracție','Le îndepărtezi, speli ușor cu jet apă-aer, usuci.'],['','Prepari chitosul','După instrucțiunile producătorului și îl pui în lingură.'],['','Fluidul','Exprimi elastomer fluid direct în șanțul gingival și pe preparație, plus peste chitosul din lingură.'],['','Aplici lingura','Rămâne pe câmp aproximativ 5 minute; cele două materiale fac priză simultan.'],['','Examinezi','Scoți și verifici amprenta.'],['','Speli și dezinfectezi','Cu soluții potrivite materialului.'],['','Antagonista și ocluzia','Amprentă cu alginat a arcadei antagoniste și înregistrarea raporturilor ocluzale.']]},
+{name:'Spălare (2 timpi)',s:[['','Alegi lingura','Alegi și verifici portamprenta standard.'],['','Adeziv','Pensulezi portamprenta cu adeziv special.'],['','Fire de retracție','Le inserezi în șanțurile gingivale ale preparațiilor.'],['','Primul timp: chitosul','Prepari chitosul (manual sau electromecanic), îl pui în lingură și amprentezi.'],['','Creezi spațiul de 1–2 mm','Tifon sau folie, bascularea lingurii, ori deretentivizare cu bisturiul și canale de evacuare.'],['','Al doilea timp: fluidul','Scoți firele, prepari fluidul și îl pui pe amprenta deretentivizată.'],['','Reinserezi','Ții lingura după indicații, fără presiuni mari.'],['','Îndepărtezi ferm','O mișcare fermă, ca să nu apară deformări plastice.'],['','Antagonista, verificare, laborator','Amprentezi antagonista, înregistrezi ocluzia; speli, dezinfectezi, usuci și trimiți în laborator.']]},
+{name:'Model monobloc',s:[['','Pregătești amprenta','Spălare, dezinfecție, uscare.'],['','Prepari gipsul','Dur sau superdur, raport apă/pulbere după producător; vacuum-malaxor sau manual prin saturare progresivă.'],['','Torni pe masa vibratoare','De la marginea amprentei mandibulare, respectiv din centrul celei maxilare, până treci de fundurile de sac.'],['','Lași la priză','Pe un suport, 20–30 minute.'],['','Retenții','Creezi câteva retenții în baza modelului.'],['','Nouă pastă de gips','De același tip (doar excepțional gips obișnuit).'],['','Soclul în conformator','Pasta în conformator, puțin peste model, apoi răstorni amprenta peste conformator.'],['','Demulezi','După 20–30 minute; finisezi soclul la soclator dacă e nevoie.'],['','Usuci','În cuptor, 30–60 minute la 200°C.'],['','Montezi','În ocluzor sau articulator.']]},
+{name:'Model cu pin (uzual)',s:[['','Centrezi pinurile','În impresiunile bonturilor, până la 13 mm de marginea incizală; unul sau două pe bont, paralele între ele (aparat cu plăcuță de ghidaj, ALPHA-PIN, sau pinuri cu prelungire de sârmă).'],['','Blochezi plăcuța','Strângi șurubul și scoți tijele de ghidaj.'],['','Torni gipsul extradur','Cel mult 3–4 mm peste marginile amprentei; introduci pinurile cât gipsul e plastic; le poți solidariza cu o tijă de ceară.'],['','Șanț de ghidaj și izolare','După priză: șanț de ghidaj, izolare, pinurile acoperite cu ceară; la vârf o sferă de ceară sau o tijă de 3–4 mm.'],['','Torni soclul','Din gips dur cu expansiune de priză apropiată de cea a extradurului.'],['','Secționezi','Demulezi și secționezi mezial și distal fiecare bont până la soclu (fierăstrău sau Model-Cut).'],['','Scoți pinurile','Încălzești soclul, reperezi și luxezi fiecare pin cu un instrument metalic.']]}
+]},
+{type:'bars',t:'Cât durează un model (Schönhof, tabelul 2.1)',lead:'Timpul relativ al sistemelor de modele; Model Tray = 100%. Alege numărul de modele.',cols:['4 modele','6 modele','8 modele'],rows:[['Model Tray',[7.50,7.73,9.11]],['Model cu pinuri',[11.97,13.70,15.50]],['Pindex',[19.06,20.39,23.62]],['Zeiser',[26.54,30.56,34.12]]]}
+],
+cards:[
+['Amprenta – definiție','Copia negativă a elementelor câmpului protetic.'],
+['Modelul – definiție','Copia fidelă, pozitivă a câmpului protetic, de regulă un corp fizic din material dur.'],
+['Ce este priza?','Creșterea consistenței materialului până nu se mai deformează; proces exclusiv chimic, durată variabilă.'],
+['Cele 4 scopuri ale amprentei','Modele de lucru, de studiu, document (medico-legal), duplicat.'],
+['Amprenta mecanică vs mecano-electronică','Profilometrul trimite datele direct la freză (mecanică) sau indirect la computer (mecano-electronică).'],
+['Hidrocoloid reversibil','Agar-agar.'],
+['Hidrocoloid ireversibil','Alginatul.'],
+['Elastomeri de sinteză','Polisulfuri, siliconi (adiție, condensare), polieteri.'],
+['Materialele preferate azi în protetica fixă','Siliconii de adiție și polieterii.'],
+['Grosimea optimă a materialului','2–3 mm (polieterii: 5–6 mm).'],
+['Monofazică vs bifazică','Monofazică: un material, o consistență. Bifazică (dublul amestec): chitos + fluid, priză simultană.'],
+['Amprenta de spălare – spațiul','1–2 mm între preparații și primul material (chitos).'],
+['Amprenta optică – senzorul','CCD: celule fotosensibile ce transformă lumina într-o matrice de sarcini electrice.'],
+['Condițiile esențiale ale modelului','Exactitate dimensională, reproducerea fidelă a detaliilor, duritatea suprafeței.'],
+['Compatibilitatea chimică – exemplul clasic','Gipsul nu face priză pe materialele de amprentă care conțin borax.'],
+['Gips dur / extradur','Clasa III / clasa IV DIN 13911.'],
+['Modelul monobloc – indicație principală','Arcadele antagoniste.'],
+['Modelul pozitiv unitar (MU)','Denumirea franceză a bontului mobilizabil.'],
+['Model Tray','Sistem fără pin, ~25 de ani, de 3–4 ori mai rapid; conformatorul controlează expansiunea gipsului.']
+],
+quiz:[
+['Amprenta reprezintă:',['Copia pozitivă a câmpului protetic','Copia negativă a câmpului protetic','Un model virtual','Soclul modelului'],1,'Modelul e copia pozitivă; amprenta e negativul.'],
+['Priza materialului de amprentă este un proces:',['Exclusiv fizic','Exclusiv chimic','Termic reversibil','Mecanic'],1,'Cartea o definește drept proces de natură exclusiv chimică.'],
+['Modelul document reprezintă și:',['Un model duplicat','Un document medico-legal','Un model virtual','Un model de lucru'],1,'Arată condițiile inițiale și evoluția pe parcursul tratamentului.'],
+['La amprenta mecanică, datele profilometrului sunt transmise:',['Indirect, unui computer','Direct, unui dispozitiv de frezare','Unui senzor CCD','Tehnicianului, pe hârtie'],1,'Indirect, la computer = mecano-electronică.'],
+['Alginatele sunt materiale:',['Rigide ireversibile','Elastice reversibile','Elastice ireversibile','Termoplastice'],2,'Hidrocoloizi ireversibili; agar-agar e reversibil.'],
+['În protetica fixă actuală sunt preferați:',['Gipsurile și cerurile','Compoundurile stents','Siliconii de adiție și polieterii','Pastele ZOE'],2,'Redau foarte exact detaliile și sunt stabili dimensional mult timp.'],
+['Grosimea optimă a materialului de amprentă este, de regulă:',['0,5–1 mm','2–3 mm','5–6 mm','8–10 mm'],1,'5–6 mm este excepția pentru polieteri.'],
+['Avantajul tehnicii dublului amestec:',['Folosește un singur material','Priza simultană evită deformarea elastică a chitosului','Nu necesită portamprentă','Durează 30 de secunde'],1,'Tensiunile interne scad, exactitatea crește.'],
+['În amprenta de spălare, spațiul dintre preparații și primul material este de:',['1–2 mm','3–4 mm','5–6 mm','10 mm'],0,'Se obține cu tifon/folie, basculare sau deretentivizare.'],
+['Amprenta optică durează cel mult:',['30 de secunde','5 minute','10 minute','20 de minute'],0,'Clasica: aproximativ 5–10 minute.'],
+['Componenta care transformă lumina în sarcini electrice în camera optică este:',['Profilometrul','Senzorul CCD','Freza','Arcul facial'],1,'Celule fotosensibile → matrice de sarcini electrice.'],
+['Care este o condiție ESENȚIALĂ a modelului?',['Manipularea ușoară','Confecționarea rapidă','Exactitatea dimensională','Prețul redus'],2,'Manipularea și rapiditatea sunt condiții utile.'],
+['Gipsul nu face priză pe suprafața materialelor de amprentă care conțin:',['Borax','Silice','Alginat de sodiu','Ceară'],0,'Exemplu de compatibilitate chimică.'],
+['Gipsul extradur aparține clasei:',['II DIN 13911','III DIN 13911','IV DIN 13911','V DIN 13911'],2,'Dur = clasa III; extradur = clasa IV.'],
+['Modelele monobloc sunt indicate în special pentru:',['Bonturile frontale','Arcadele antagoniste','Punțile extinse','Modelele duplicat'],1,'Se practică tot mai rar pentru protezele fixe propriu-zise.'],
+['Modelul monobloc se usucă în cuptor:',['10 min la 100°C','30–60 min la 200°C','2 ore la 400°C','Nu se usucă'],1,'Pasul 9 al tehnicii.'],
+['La modelul cu pin, pinul se centrează până la:',['5 mm de marginea incizală','13 mm de marginea incizală','20 mm de soclu','Marginea gingivală'],1,'Pinurile multiple trebuie să fie paralele.'],
+['Cel mai rapid sistem în tabelul lui Schönhof este:',['Zeiser','Pindex','Model cu pinuri','Model Tray'],3,'Model Tray = 100%; Zeiser ajunge la aproape 400%.']
+]},
+
+{n:3,t:'Simulatoarele SS',sub:'Articulatoarele: ce sunt, cum se clasifică, cum montezi modelele și cum le programezi.',
+lessons:[
+{n:'3',t:'De ce avem nevoie de simulatoare',w:1,p:'Funcționarea normală sau patologică a sistemului stomatognat depinde de <b>relațiile statice și dinamice</b> dintre componente și de <b>corelarea neuro-musculară</b>. Simulatoarele imită parțial sau total mișcările mandibulei și permit înregistrarea și transferul relațiilor intermaxilare. Nu le poți folosi fără noțiuni de <b>ocluzologie</b>.',k:['<b>Trei deziderate</b> ale unui tratament protetic funcțional (2 statice + 1 dinamic):','a) montarea modelelor în articulator după reperele statice ale pacientului, înregistrate cu <b>arcul facial</b> (static)','b) înregistrarea și transferul <b>PIM</b> pe articulator (static)','c) programarea <b>parametrilor dinamici</b>, pentru simularea mișcărilor funcționale (dinamic)'],tr:'Numără bine: <b>două</b> deziderate statice (arc facial, PIM) și <b>unul</b> dinamic (programarea).'},
+{n:'3.1',t:'Definiție',p:'Simulatorul este un instrument care reproduce <b>mai mult sau mai puțin</b> mișcările mandibulei sau, mai precis, anumite <b>condiții mecanice</b> ale acestor mișcări. Este un <b>instrument logic</b>: dacă îi știi logica, prevezi efectul mutării modelelor.',k:['Lejoyeux: „simulator al mișcărilor mandibulare”; americanii: „simulator al sistemului stomatognat”','Leibowitch: „manechin analog pacientului”','Relațiile statice de referință: <b>RC</b> și <b>PIM</b>','Armonizează: panta tuberculului articular (traiectoria condiliană), distanța intercondiliană, curba planului de ocluzie, înclinarea pantei retroincisive'],tr:'Articulatoarele nu sunt făcute să copieze antropometric capul, ci să <b>reproducă mișcări</b> ale mandibulei.'},
+{n:'3.1',t:'Clasificare (Ash și Ramfjord)',p:'Cea mai completă clasificare: <b>A. cu valori fixe</b> (ocluzor, articulator mediu) și <b>B. reglabile individual</b> (parțial programabile, total programabile, electronice). Cu cât urci, cu atât reglezi mai mulți parametri.',k:['Ocluzor: doar deschidere-închidere; reproduce PIM și DVO','Articulator mediu: deschidere-închidere, propulsie, lateralitate; valori fixe: pantă tubercul <b>30–34°</b>, unghi Bennett <b>15–18°</b>, distanță intercondiliană <b>≈104 mm</b>','Parțial programabile: în plus reglezi panta retroincisivă, panta tuberculului, distanța punct interincisiv–axă de rotație, unghiul Bennett','Total programabile: individualizează și distanța intercondiliană, orientarea planului de ocluzie (Frankfurt, Camper), mișcarea Bennett, unghiul simfizar','Electronice: modelează articulațiile identic celor naturale; scumpe, rar folosite'],tr:'Parțial programabilele au <b>3 tipuri</b>: ghidaj liniar, ghidaj curb (Condylator Gerber: întâi curb, apoi liniar) și boxe rigide frezate din acrilat (TMJ, Panadent). Vezi scara din Scheme.'},
+{n:'3.1',t:'Arcon vs non-arcon',p:'După construcție: la <b>arcon</b> condilul e pe <b>brațul inferior</b> (ca în anatomie), iar ghidajul condilian se mișcă împreună cu brațul superior. La <b>non-arcon (condilian)</b> condilul e pe <b>brațul superior</b> și se mișcă odată cu el.',k:['Arcon: Whip-Mix, SAM, Denar Mark II și V, Artex AS/AT, Protar','Non-arcon: Dentatus, Hanau H2PR, Artex tip S','Când deschizi articulatorul (crești dimensiunea verticală): la non-arcon <b>panta condiliană rămâne fixă</b> și se schimbă planul de ocluzie; la arcon <b>se schimbă panta condiliană</b>','Nu se recomandă un semiadaptabil non-arcon când restaurarea crește DVO','Superioritatea clinică a arconului nu a fost demonstrată; majoritatea total programabilelor sunt arcon'],tr:'„<b>AR</b>con” = <b>AR</b>ticulație anatomică: condilul jos, pe brațul inferior, ca mandibula.'},
+{n:'3.2',t:'Montarea modelelor',p:'Modelele se fixează prin <b>gipsare</b> pe brațele articulatorului. Mereu începi cu <b>modelul superior</b>, poziționat după arcul facial; apoi pe cel <b>inferior</b>, față de cel superior, în <b>RC sau PIM</b>.',k:['Faza 1: fixezi arcul facial de transfer pe articulator','Faza 2: gipsezi modelul superior față de axa de rotație a condililor (axă balama reală sau arbitrară)','Faza 3: montezi modelul inferior în RC sau PIM față de cel superior','Gipsarea fixă nu permite controlul, de aceea Posselt și Körber recomandă <b>soclul de control (split-cast)</b>'],tr:'Soclul de control = soclu <b>primar</b> + soclu <b>secundar</b> din gips dur de <b>altă culoare</b>; soclul se reduce la <b>5 mm</b> la adâncimea maximă a palatului.'},
+{n:'3.2',t:'Programarea articulatorului',w:1,p:'Modelele, montate în RC sau PIM și cu soclu de control, primesc valorile pacientului. Sursele: înregistrări <b>intraorale</b> (cele mai folosite, economice), grafice extraorale sau electronice.',k:['<b>Panta tuberculului</b>: înregistrare „cap la cap” în <b>propulsie</b> (ceară sau silicon de adiție); 5 mm de propulsie dau destulă inocluzie laterală; între timp unghiul Bennett se fixează la ~20°','<b>Unghiul Bennett</b>: înregistrări „cap la cap” în laterotruzie stângă și dreaptă; se programează pe <b>partea nelucrătoare</b> (non-arcon: joc fără rezistență; arcon: momentul de contact boxă–condil)','<b>Mișcarea Bennett</b>: a condilului părții lucrătoare; pantograf, electronic sau palpare; 7° ≈ 0,5 mm translație; o valoare mare poate însemna laxitate ligamentară (patologică)','<b>Ghidajul anterior</b>: acrilat autopolimerizabil pe plăcuța incizală, mișcări cu ghidaj pe incisivi și canini; tija lasă urme care se șlefuiesc'],tr:'Din înregistrarea de lateralitate programezi mișcarea Bennett pe <b>aceeași parte</b> (lucrătoare) și unghiul Bennett pe partea <b>contralaterală</b> (nelucrătoare).'}
+],
+maps:[
+{k:'1',t:'Clasificarea Ash și Ramfjord',m:'Scara: <b>ocluzor → mediu → parțial → total → electronic</b>.',tr:[['A. Cu valori fixe',[['ocluzor (ocludator)','doar deschidere-închidere; PIM și DVO; ex. Cameron'],['articulator mediu (neprogramabil)','Gysi Simplex, I.T.M., KSK, Atomic, Atraumatik, Protar I']]],['B. Reglabile individual',[['parțial programabile (semiadaptabile)','Gysi-Trubyte, Schröder, Rumpel, Spreng, Denar Mark II, Dentatus ARL, Hanau H2-0, Whip-Mix, Protar II'],['total programabile (adaptabile)','Stuart, Denar D5A, Aderer, de Pietro, Stallard'],['electronice, programabile prin computer','scumpe, rar utilizate']]]]},
+{k:'2',t:'Parțial programabile – 3 tipuri',m:'După forma boxei articulare comparată cu articulația naturală.',tr:[['1. Ghidaj condilian liniar','SAM 1, Whip-Mix, Denar Mark II, Hanau, Dentatus'],['2. Ghidaj condilian curb','SAM 2, Protar II'],['Caz aparte: Condylator (Gerber, Zürich)','„Individual” și „Vario”; pantă sagitală întâi curbă, apoi liniară'],['3. Boxe rigide frezate din acrilat','după datele pacientului: TMJ, Panadent']]},
+{k:'3',t:'Arcon vs non-arcon',m:'Unde stă condilul și ce se mișcă odată cu brațul superior.',tr:[['Arcon',[['condilul','pe brațul inferior'],['cu brațul superior se mișcă','ghidajul condilian'],['la creșterea DV','se schimbă panta condiliană'],['exemple','Whip-Mix, SAM, Denar Mark II și V, Artex AS/AT, Protar']]],['Non-arcon (condilian)',[['condilul','pe brațul superior'],['cu brațul superior se mișcă','capul condilian'],['la creșterea DV','panta rămâne fixă, se schimbă planul ocluzal'],['exemple','Dentatus, Hanau H2PR, Artex S']]]]},
+{k:'4',t:'Soclul de control – la ce folosește (Körber)',m:'Verificare, diagnostic, programare.',tr:[['Verificarea exactității montării','cu o cheie de control din ceară'],['Reproducerea poziției modelului inferior','după înregistrări repetate PIM / RC'],['Diagnosticul ORC','la ghidaje forțate, după RC fără contact dentar'],['Devierea rotației pure','prin înregistrat de supraînălțare de 3–5 mm'],['Programarea pantei tuberculului','prin înregistratul în protruzie'],['Verificarea / programarea unghiului Bennett','prin înregistratele în lateralitate'],['Verificarea relațiilor ocluzale ale restaurărilor','mai ales metalo-ceramice și suprastructuri pe implante'],['Analiza poziției mandibulei în OH','diagnostic instrumental-funcțional']]},
+{k:'5',t:'Ce reglează fiecare nivel',m:'Parțial programabilul adaugă 4 reglaje, totalul ajunge la 8.',tr:[['Articulator mediu (fix)',[['panta tuberculului','30–34°'],['unghiul Bennett','15–18°'],['distanța intercondiliană','≈104 mm']]],['Parțial programabil (reglabil)',[['panta retroincisivă',''],['panta tuberculului (traiectoria condiliană)',''],['distanța punct interincisiv – axă de rotație pură',''],['unghiul Bennett','']]],['Total programabil (în plus)',[['distanța intercondiliană',''],['orientarea planului de ocluzie','față de Frankfurt sau Camper'],['mișcarea Bennett',''],['unghiul simfizar','']]]]}
+],
+w:[
+{type:'ladder',t:'Scara simulatoarelor',lead:'De la cel mai simplu la cel mai complet. Atinge o treaptă.',items:[
+['Ocluzor','Valori fixe','Reproduce doar deschiderea și închiderea. Cu el reproduci PIM și DVO.','Cameron'],
+['Articulator mediu','Valori fixe (neprogramabil)','Deschidere-închidere, propulsie, lateralitate. Valori fixe: pantă tubercul 30–34°, unghi Bennett 15–18°, distanță intercondiliană ≈104 mm.','Gysi Simplex, I.T.M. (IOR București), KSK, Atomic, Atraumatik (DeTrey), Protar I (KaVo EWL)'],
+['Parțial programabil','Semiadaptabil','În plus reglezi: panta retroincisivă, panta tuberculului, distanța punct interincisiv–axă de rotație pură, unghiul Bennett. Trei tipuri: ghidaj liniar, curb, boxe frezate din acrilat.','Gysi-Trubyte, Schröder, Rumpel, Spreng, Denar Mark II, Dentatus ARL, Hanau H2-0, Whip-Mix, Protar II, Condylator'],
+['Total programabil','Adaptabil','Individualizează panta tuberculului, panta retroincisivă, distanța interincisiv–axă bicondiliană, distanța intercondiliană, orientarea planului de ocluzie, unghiul și mișcarea Bennett, unghiul simfizar.','Stuart, Denar D5A, Aderer, de Pietro, Stallard'],
+['Electronic','Programabil prin computer','Articulații modelate din acrilat identic celor naturale; înregistrează și redă electronic cinematica mandibulară. Scump, rar folosit.','–']]},
+{type:'arcon',t:'Arcon vs non-arcon',lead:'Cu roz: ce se mișcă odată cu brațul superior. Compară unde stă condilul.'},
+{type:'steps',t:'Montare și programare, pas cu pas',lead:'Pașii din carte, reformulați scurt.',sets:[
+{name:'Montarea în articulator',s:[['','Arcul facial pe articulator','Fixezi arcul facial de transfer pe articulator.'],['','Modelul superior','Îl gipsezi în raport cu axa de rotație a condililor (axă balama exactă sau arbitrară).'],['','Modelul inferior','Îl montezi față de cel superior, în RC sau în PIM, după înregistrarea transferată din cabinet.']]},
+{name:'Soclul de control',s:[['','Reduci baza','La soclator, până la 5 mm grosime la nivelul adâncimii maxime a palatului.'],['','Retenții','În baza plană, prin tăiere sau frezare.'],['','Izolezi','Suprafața soclului primar.'],['','Soclul secundar','Din gips dur de altă culoare, cu o bandă elastică sau adezivă drept conformator. Merge foarte bine cu prinderea magnetică.']]},
+{name:'Panta tuberculului',s:[['','Înregistrarea în propulsie','Scoți modelul superior din soclul de control și pui înregistrarea „cap la cap” în propulsie pe modelul inferior.'],['','Modelul superior în cheie','Poziționezi modelul superior în cheia de ceară.'],['','Slăbești șuruburile','Desfaci șuruburile de reglare și blocare ale pantei și închizi brațul superior.'],['','Reglezi boxele','Pui soclul de control pe modelul superior și rotești boxele până panta atinge condilul (simți rezistență).'],['','Blochezi','Strângi șuruburile pe ambele părți.'],['','Revii în poziția de transfer','Repoziționezi articulatorul în PIM și/sau RC. Între timp ții unghiul Bennett la ~20°.']]},
+{name:'Unghiul Bennett',s:[['','Înregistrări de lateralitate','„Cap la cap” în laterotruzie dreaptă și stângă: contact pe partea lucrătoare, dezocluzie pe cea nelucrătoare.'],['','Slăbești reglajul Bennett','Desfaci șuruburile pentru unghiul Bennett.'],['','Potrivești soclul','Muți brațul superior până soclul de control se adaptează perfect pe modelul superior, ținut în înregistrare.'],['','Citești valoarea','Pe partea nelucrătoare: la non-arcon, jocul fără rezistență; la arcon, momentul de contact dintre boxă și condil.']]}
+]},
+{type:"nums",t:"Cifre de reținut",lead:"Valorile din capitol care apar des în grile.",items:[['30–34°','panta tuberculului, articulator mediu'],['15–18°','unghiul Bennett, articulator mediu'],['≈104 mm','distanța intercondiliană, articulator mediu'],['3','deziderate: 2 statice, 1 dinamic'],['5 mm','propulsia pentru înregistrare; soclul redus la palat'],['≈20°','unghiul Bennett fixat cât programezi panta'],['7° ≈ 0,5 mm','unghi Bennett și translația pe o parte'],['3–5 mm','înregistratul de supraînălțare (split-cast)']]}
+],
+cards:[
+['Simulatorul – definiție','Instrument care reproduce, mai mult sau mai puțin, mișcările mandibulei sau anumite condiții mecanice ale acestora.'],
+['„Manechin analog pacientului”','Definiția lui Leibowitch pentru articulator.'],
+['Cele 3 deziderate','Montare cu arc facial (static), transferul PIM (static), programarea parametrilor dinamici (dinamic).'],
+['Relațiile statice de referință pe articulator','RC și PIM.'],
+['Ce armonizează simulatoarele (4)','Panta tuberculului articular, distanța intercondiliană, curba planului de ocluzie, panta retroincisivă.'],
+['Clasificarea cea mai completă','Ash și Ramfjord: valori fixe vs reglabile individual.'],
+['Ocluzorul','Doar deschidere-închidere; reproduce PIM și DVO.'],
+['Valorile articulatorului mediu','Pantă 30–34°, Bennett 15–18°, distanță intercondiliană ≈104 mm.'],
+['Parțial programabile – 3 tipuri','Ghidaj liniar (SAM 1, Whip-Mix…), ghidaj curb (SAM 2, Protar II), boxe frezate din acrilat (TMJ, Panadent).'],
+['Condylator (Gerber)','Pantă sagitală întâi curbă, apoi liniară.'],
+['Exemple total programabile','Stuart, Denar D5A, Aderer, de Pietro, Stallard.'],
+['Arcon','Condilul pe brațul inferior; ghidajul se mișcă cu brațul superior.'],
+['Non-arcon','Condilul pe brațul superior și se mișcă odată cu el.'],
+['Non-arcon când crești DV','Panta condiliană rămâne fixă, se schimbă planul de ocluzie.'],
+['Ordinea montării','Întâi superiorul (după arc facial), apoi inferiorul în RC sau PIM.'],
+['Soclul de control (split-cast)','Posselt, Körber; soclu primar + secundar din gips de altă culoare.'],
+['Unde se programează unghiul Bennett?','Pe partea nelucrătoare.'],
+['Mișcarea Bennett','A condilului părții lucrătoare; 7° unghi ≈ 0,5 mm translație.'],
+['Ghidajul anterior','Acrilat autopolimerizabil pe plăcuța incizală, mișcări pe incisivi și canini.']
+],
+quiz:[
+['Ocluzorul reproduce:',['Doar mișcarea de deschidere-închidere','Propulsia și lateralitatea','Mișcarea Bennett','Toate mișcările mandibulei'],0,'Cu el se reproduc PIM și DVO.'],
+['Panta tuberculului articular la articulatorul mediu are o înclinație medie de:',['15–18°','20–25°','30–34°','40–45°'],2,'15–18° este unghiul Bennett.'],
+['Distanța intercondiliană la articulatorul mediu este de aproximativ:',['84 mm','104 mm','124 mm','150 mm'],1,'Valoare fixă, nereglabilă.'],
+['Cea mai completă clasificare a simulatoarelor aparține lui:',['Körber','Posselt','Ash și Ramfjord','Gerber'],2,'Valori fixe vs reglabile individual.'],
+['„Manechin analog pacientului” este expresia lui:',['Lejoyeux','Leibowitch','Kiefer','Schönhof'],1,'Lejoyeux: „simulator al mișcărilor mandibulare”.'],
+['Câte deziderate statice are un tratament protetic funcțional modern?',['Unul','Două','Trei','Patru'],1,'Două statice (arc facial, PIM) și unul dinamic.'],
+['La un articulator arcon, condilul se află:',['Pe brațul superior','Pe brațul inferior','Pe tija incizală','Pe arcul facial'],1,'Imită articulația anatomică.'],
+['La un articulator non-arcon, când crești dimensiunea verticală:',['Panta condiliană se schimbă','Panta condiliană rămâne fixă, planul de ocluzie se schimbă','Nu se schimbă nimic','Distanța intercondiliană crește'],1,'La arcon se schimbă panta condiliană.'],
+['TMJ și Panadent au:',['Ghidaj condilian liniar','Ghidaj condilian curb','Boxe rigide frezate din acrilat','Valori fixe'],2,'Al treilea tip de parțial programabile.'],
+['La Condylator (Gerber), panta tuberculului în plan sagital este:',['Doar liniară','Doar curbă','Inițial curbă, apoi liniară','Reglabilă electronic'],2,'Variante „Individual” și „Vario”.'],
+['Care articulator este total programabil?',['Gysi Simplex','Protar I','Denar D5A','Cameron'],2,'Alături de Stuart, Aderer, de Pietro, Stallard.'],
+['Primul model montat în articulator este:',['Inferiorul, în RC','Superiorul, după arcul facial','Oricare','Ambele simultan'],1,'Inferiorul urmează, față de superior, în RC sau PIM.'],
+['Soclul de control (split-cast) a fost recomandat de:',['Posselt și Körber','Ash și Ramfjord','Marxkors și Danner','Lejoyeux'],0,'Permite verificarea montării printr-o cheie de ceară.'],
+['La soclul de control, baza modelului superior se reduce la:',['2 mm','5 mm','10 mm','15 mm'],1,'Măsurat la adâncimea maximă a palatului.'],
+['Pentru programarea pantei tuberculului se înregistrează:',['Poziția „cap la cap” în propulsie','Laterotruzia stângă','RC fără contact','Ghidajul anterior'],0,'Propulsie de 5 mm, cu Bennett fixat la ~20°.'],
+['Unghiul Bennett se programează pe partea:',['Lucrătoare','Nelucrătoare','Frontală','Oricare'],1,'Mișcarea Bennett ține de partea lucrătoare.'],
+['Unui unghi Bennett de 7° îi corespunde o translație de aproximativ:',['0,5 mm pe o parte','2 mm pe o parte','5 mm','1 cm'],0,'O valoare mare poate indica laxitate ligamentară.'],
+['Metoda de programare cea mai folosită se bazează pe:',['Înregistrări electronice','Înregistrări grafice extraorale','Înregistrări intraorale','Pantograf'],2,'Nu cere aparatură complicată și e economică.']
+]}
+];
+const SOON=['Tehnologii PPF','Incrustațiile','Substituția coronară','Coroane parțiale','Coroane metalice','Coroane jacket','Coroane mixte'];
+
+</script>
+<script>
+{
+const S={get(k,d){try{const v=localStorage.getItem('tpd:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tpd:'+k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const TABS=['invata','harti','scheme','carduri','test'];
+let cur=null,tab='invata';
+
+const TOOTH=`<svg viewBox="0 0 400 370" role="img" aria-label="Schema câmpului protetic pentru o coroană de acoperire">
+<defs><linearGradient id="en" x1="0" x2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#e9e3d6"/></linearGradient>
+<linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e2ea"/></linearGradient>
+<linearGradient id="rt" x1="0" x2="1"><stop offset="0" stop-color="#f6eedf"/><stop offset="1" stop-color="#dccfb8"/></linearGradient></defs>
+<rect x="0" y="222" width="400" height="148" fill="#f1d9c8"/>
+<g fill="#e6c7b1" opacity=".7"><circle cx="40" cy="300" r="5"/><circle cx="330" cy="330" r="6"/><circle cx="120" cy="345" r="4"/><circle cx="280" cy="270" r="4"/><circle cx="370" cy="260" r="5"/></g>
+<path d="M60,200 C62,260 72,300 86,330 C96,300 108,260 112,200Z" fill="url(#rt)" stroke="#bfae93"/>
+<path d="M288,200 C290,260 300,300 314,330 C324,300 336,260 340,200Z" fill="url(#rt)" stroke="#bfae93"/>
+<path d="M164,198 C166,262 178,312 200,346 C222,312 234,262 236,198Z" fill="none" stroke="#c9365c" stroke-width="5" opacity=".35"/>
+<path d="M166,198 C168,262 180,310 200,342 C220,310 232,262 234,198Z" fill="url(#rt)" stroke="#bfae93"/>
+<path d="M0,214 Q24,190 50,206 Q86,226 122,204 Q146,190 156,204 Q200,226 244,204 Q256,190 278,204 Q314,226 350,206 Q376,190 400,214 L400,240 L0,240Z" fill="#e88ba0"/>
+<path d="M0,214 Q24,190 50,206 Q86,226 122,204 Q146,190 156,204 Q200,226 244,204 Q256,190 278,204 Q314,226 350,206 Q376,190 400,214" fill="none" stroke="#f6b6c4" stroke-width="3"/>
+<path d="M42,128 q0,-14 14,-14 h64 q14,0 14,14 v54 q0,20 -20,24 h-52 q-20,-4 -20,-24z" fill="url(#en)" stroke="#bfae93"/>
+<path d="M266,128 q0,-14 14,-14 h64 q14,0 14,14 v54 q0,20 -20,24 h-52 q-20,-4 -20,-24z" fill="url(#en)" stroke="#bfae93"/>
+<path d="M150,104 q0,-12 14,-12 h72 q14,0 14,12 v80 q0,20 -22,26 h-56 q-22,-6 -22,-26z" fill="url(#cr)" stroke="#8fa1b3" stroke-width="2"/>
+<path d="M168,112 q32,14 64,0" fill="none" stroke="#c4d0db" stroke-width="2"/>
+<path d="M158,6 h84 q12,0 12,14 v40 q0,16 -18,18 h-72 q-18,-2 -18,-18 v-40 q0,-14 12,-14z" fill="url(#en)" stroke="#bfae93"/>
+<line x1="160" y1="86" x2="240" y2="86" stroke="#c9365c" stroke-dasharray="4 4" stroke-width="2"/><g class="hsg"></g></svg>`;
+const PARTS=[
+{t:'Relații ocluzale',x:270,y:86,g:'Dinți antagoniști',d:'Antagonistul atinge proteza prin relații ocluzale statice și dinamice.'},
+{t:'Arii de contact',x:142,y:150,g:'Dinți vecini',d:'Proteza intră în relație cu vecinii prin ariile de contact.'},
+{t:'Coroana dentară (refăcută protetic)',x:200,y:150,g:'Suport dento-parodontal',d:'Aici: o coroană de acoperire care refă forma și funcția.'},
+{t:'Adaptare marginală',x:240,y:204,g:'Suport dento-parodontal',d:'Marginea protezei trebuie să se închidă exact pe dinte.'},
+{t:'Parodonțiul marginal',x:130,y:216,g:'Suport dento-parodontal',d:'Țesuturile de acoperire de la colet; marginea protezei îi respectă limita.'},
+{t:'Țesuturi dure dentare',x:200,y:262,g:'Suport dento-parodontal',d:'Dintele afectat de leziunea coronară, pe care se agregă proteza.'},
+{t:'Sprijin dento-parodontal',x:246,y:300,g:'Suport dento-parodontal',d:'Parodonțiul de susținere preia forțele masticatorii transmise de proteză.'}];
+
+const W={
+field(w,el){
+ let grp='';
+ el.innerHTML=`<div class="field"><div class="svgbox">${TOOTH}</div><div><ul class="plist">${PARTS.map((p,i)=>{const h=p.g!==grp?`<li class="grp">${p.g}</li>`:'';grp=p.g;return h+`<li><button data-i="${i}"><span class="n">${i+1}</span><span>${p.t}<small>${p.d}</small></span></button></li>`}).join('')}</ul><div class="trap"><b>La punți</b> se adaugă și <b>mucoasa crestei alveolare</b> din breșa edentată, care atinge fața mucozală a intermediarului.</div></div></div>`;
+ const g=el.querySelector('.hsg');
+ g.innerHTML=PARTS.map((p,i)=>`<g class="hs" data-i="${i}" tabindex="0" role="button" aria-label="${p.t}"><circle cx="${p.x}" cy="${p.y}" r="13"/><text x="${p.x}" y="${p.y}">${i+1}</text></g>`).join('');
+ const show=i=>{[...g.children].forEach((c,j)=>c.classList.toggle('on',j===i));el.querySelectorAll('.plist button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+ el.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)show(+t.dataset.i)});
+ g.addEventListener('keydown',e=>{const t=e.target.closest('.hs');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+t.dataset.i)}});
+ show(0)},
+steps(w,el){
+ let k=0,i=0;
+ el.innerHTML=(w.sets.length>1?`<div class="seg">${w.sets.map((s,j)=>`<button data-k="${j}">${s.name}</button>`).join('')}</div>`:'')+`<div class="lanes"></div><div class="detail" aria-live="polite"></div><div class="row"><button class="btn sp">Înapoi</button><button class="btn p sn">Pasul următor</button></div>`+(w.note?`<div class="trap">${w.note}</div>`:'');
+ const ln=el.querySelector('.lanes'),dt=el.querySelector('.detail'),sp=el.querySelector('.sp'),sn=el.querySelector('.sn');
+ const build=()=>{const set=w.sets[k];i=0;el.querySelectorAll('.seg button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+  ln.className='lanes'+(set.lanes?'':' one');
+  ln.innerHTML=(set.lanes?'<div class="lh c">Etape clinice · cabinet</div><div class="lh t">Etape tehnice · laborator</div>':'')+set.s.map((s,j)=>`<button class="st ${s[0]||'c'}${set.lanes?' l':''}" data-j="${j}" style="${set.lanes?'grid-row:'+(j+2):''}"><i>${j+1}</i>${s[1]}</button>`).join('');
+  show(0)};
+ const show=j=>{const set=w.sets[k],s=set.s[j];i=j;ln.querySelectorAll('.st').forEach((b,x)=>{b.classList.toggle('on',x===j);b.classList.toggle('past',x<j)});
+  const lane=set.lanes?` · ${s[0]==='c'?'cabinet (medic)':'laborator (tehnician)'}`:'';
+  dt.innerHTML=`<div class="mut">Pasul ${j+1} din ${set.s.length}${lane}</div><h3 style="color:var(--${s[0]==='t'?'lab':'cl'})">${s[1]}</h3><p style="margin:8px 0 0">${s[2]}</p>`;
+  sp.disabled=j===0;sn.textContent=j===set.s.length-1?'De la început':'Pasul următor'};
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(a){k=+a.dataset.k;build();return}const b=e.target.closest('.st');if(b)show(+b.dataset.j)});
+ sp.onclick=()=>show(Math.max(0,i-1));sn.onclick=()=>show(i===w.sets[k].s.length-1?0:i+1);
+ build()},
+nums(w,el){el.innerHTML=`<div class="nums">${w.items.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>`},
+bars(w,el){
+ let c=0;el.innerHTML=`<div class="seg">${w.cols.map((x,j)=>`<button data-c="${j}">${x}</button>`).join('')}</div><div class="bars"></div><p class="mut">Valorile sunt cele din tabelul 2.1, în unitatea de timp folosită acolo.</p>`;
+ const b=el.querySelector('.bars');
+ const draw=()=>{el.querySelectorAll('[data-c]').forEach((x,j)=>x.setAttribute('aria-pressed',j===c));const base=w.rows[0][1][c],max=Math.max(...w.rows.map(r=>r[1][c]));
+  b.innerHTML=w.rows.map((r,j)=>{const v=r[1][c];return `<div class="br"><span>${r[0]}</span><div class="tr"><i style="width:${v/max*100}%;${j?'':'background:var(--gum)'}"></i></div><b>${v.toFixed(2).replace('.',',')}<small>${Math.round(v/base*100)}%</small></b></div>`}).join('')};
+ el.addEventListener('click',e=>{const x=e.target.closest('[data-c]');if(x){c=+x.dataset.c;draw()}});draw()},
+ladder(w,el){
+ el.innerHTML=`<div class="ladder"><div class="rungs">${w.items.map((x,j)=>`<button data-r="${j}" style="--lv:${j}"><b>${j+1}</b><span>${x[0]}<small>${x[1]}</small></span></button>`).join('')}</div><div class="detail rd" aria-live="polite"></div></div>`;
+ const d=el.querySelector('.rd');
+ const show=j=>{const x=w.items[j];el.querySelectorAll('[data-r]').forEach((b,i)=>b.setAttribute('aria-pressed',i===j));d.innerHTML=`<div class="mut">Treapta ${j+1} din ${w.items.length} · ${x[1]}</div><h3>${x[0]}</h3><p>${x[2]}</p><p class="mut"><b style="color:var(--ink)">Exemple:</b> ${x[3]}</p>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)show(+b.dataset.r)});show(1)},
+arcon(w,el){
+ const art=(arc)=>{const up='#c9365c',fix='#6b7b8a';
+  const cond=arc?`<circle cx="232" cy="112" r="14" fill="${fix}"/><path d="M196,96 L250,86 Q262,84 262,96 L262,100 L216,108" fill="none" stroke="${up}" stroke-width="7" stroke-linecap="round"/><line x1="262" y1="96" x2="262" y2="52" stroke="${up}" stroke-width="10"/>`
+   :`<circle cx="232" cy="104" r="14" fill="${up}"/><line x1="232" y1="104" x2="232" y2="52" stroke="${up}" stroke-width="10"/><path d="M196,114 L250,104 Q262,102 262,114 L262,120 L210,128" fill="none" stroke="${fix}" stroke-width="7" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 300 200" role="img" aria-label="${arc?'Articulator arcon':'Articulator non-arcon'}">
+  <rect x="30" y="44" width="240" height="12" rx="6" fill="#c9365c"/>
+  <rect x="30" y="160" width="240" height="12" rx="6" fill="#6b7b8a"/>
+  ${arc?'<line x1="232" y1="126" x2="232" y2="160" stroke="#6b7b8a" stroke-width="10"/>':'<line x1="262" y1="120" x2="262" y2="160" stroke="#6b7b8a" stroke-width="10"/>'}
+  <line x1="52" y1="56" x2="52" y2="160" stroke="#c9365c" stroke-width="6"/>
+  <rect x="92" y="56" width="86" height="40" rx="6" fill="#e9e3d6" stroke="#bfae93"/><rect x="92" y="118" width="86" height="42" rx="6" fill="#e9e3d6" stroke="#bfae93"/>
+  <path d="M100,96 h70 M100,118 h70" stroke="#bfae93" stroke-dasharray="6 5"/>
+  ${cond}
+  <text x="150" y="32" class="lb">braț superior</text><text x="150" y="192" class="lb">braț inferior</text>
+  </svg>`};
+ el.innerHTML=`<div class="arc"><figure><figcaption><b>Arcon</b>Condilul (gri) pe brațul inferior; ghidajul (roz) urcă și coboară cu brațul superior.</figcaption><div class="ab">${art(1)}</div></figure><figure><figcaption><b>Non-arcon (condilian)</b>Condilul (roz) pe brațul superior; ghidajul (gri) e fix pe brațul inferior.</figcaption><div class="ab">${art(0)}</div></figure></div><div class="trap"><b>Consecința:</b> când crești dimensiunea verticală, la arcon se schimbă <b>panta condiliană</b>; la non-arcon panta rămâne fixă și se schimbă <b>planul de ocluzie</b>. Schema e simplificată, doar pentru poziția condilului.</div>`}
+};
+
+/* chapter chips */
+$('chips').innerHTML=DATA.map(c=>`<button class="chip" data-ch="${c.n}"><b>${c.n}</b>${c.t}</button>`).join('')+SOON.map((t,i)=>`<button class="chip" disabled title="În curând"><b>${DATA.length+i+1}</b>${t}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)location.hash=`c${b.dataset.ch}-${tab}`});
+$('tabs').addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(a){e.preventDefault();location.hash=`c${cur.n}-${a.dataset.t}`}});
+
+const tree=(arr,d)=>`<ul>${arr.map(([t,v])=>`<li class="lvl${d}"><span class="node">${t}</span>${Array.isArray(v)?tree(v,d+1):(v?`<span class="ex">${v}</span>`:'')}</li>`).join('')}</ul>`;
+
+function renderChapter(){
+ const c=cur;document.title=`TPD – Cap. ${c.n}`;
+ $('chTitle').textContent=`Cap. ${c.n} · ${c.t}`;$('chSub').textContent=c.sub;
+ document.querySelectorAll('#chips [data-ch]').forEach(b=>b.setAttribute('aria-current',+b.dataset.ch===c.n));
+ const done=S.get('done'+c.n,{});
+ $('lessons').innerHTML=c.lessons.map((l,i)=>`<article class="card${l.w?' wide':''}"><h3><span>${l.n}</span>${l.t}</h3><p>${l.p}</p><ul class="keys">${l.k.map(x=>`<li>${x}</li>`).join('')}</ul><div class="trap"><b>Capcană:</b> ${l.tr}</div><label class="done"><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}> Am înțeles</label></article>`).join('');
+ /* maps */
+ let mi=0;
+ $('clist').innerHTML=c.maps.map((m,i)=>`<button data-i="${i}"><b>${m.k}</b>${m.t}</button>`).join('');
+ const showM=i=>{mi=i;[...$('clist').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const m=c.maps[i];$('cmn').innerHTML=`<h3>${m.t}</h3><p>${m.m}</p>`;$('tree').innerHTML=tree(m.tr,0)};
+ $('clist').onclick=e=>{const b=e.target.closest('button');if(b)showM(+b.dataset.i)};showM(0);
+ /* schemes */
+ $('schemes').innerHTML=c.w.map((w,i)=>`<div class="blk"><h2>${w.t}</h2>${w.lead?`<p class="lead">${w.lead}</p>`:''}<div id="w${i}"></div></div>`).join('');
+ c.w.forEach((w,i)=>W[w.type](w,$('w'+i)));
+ fr();qi=0;qok=0;qbad=0;qdraw();prog()}
+$('lessons').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;const d=S.get('done'+cur.n,{});d[i]=e.target.checked;S.set('done'+cur.n,d);prog()});
+
+/* flashcards */
+let deck,fi,flip,known,again;
+const fr=()=>{deck=cur.cards.map((_,i)=>i);fi=0;flip=false;known=0;again=[];fdraw()};
+const fdraw=()=>{$('fs1').textContent=deck.length-fi;$('fs2').textContent=known;$('fs3').textContent=again.length;const c=$('fc'),F=cur.cards;
+ if(fi>=deck.length){if(again.length){deck=again;again=[];fi=0;return fdraw()}c.className='flash';c.innerHTML=`<span class="q">Gata, le știi pe toate ${F.length}.</span><small>Apasă „De la capăt” pentru încă o tură.</small>`;return}
+ const f=F[deck[fi]];c.className='flash'+(flip?' back':'');c.innerHTML=flip?`<span class="mut">${f[0]}</span><span class="a">${f[1]}</span><small>Ai știut? Alege mai jos.</small>`:`<span class="q">${f[0]}</span><small>Atinge ca să vezi răspunsul</small>`};
+$('fc').onclick=()=>{if(fi<deck.length){flip=!flip;fdraw()}};
+$('fgood').onclick=()=>{if(fi<deck.length){known++;fi++;flip=false;fdraw()}};
+$('fbad').onclick=()=>{if(fi<deck.length){again.push(deck[fi]);fi++;flip=false;fdraw()}};
+$('freset').onclick=()=>fr();
+
+/* quiz */
+let qi=0,qok=0,qbad=0,qans=false;
+const best=()=>S.get('best'+cur.n,null);
+function qdraw(){const Q=cur.quiz,b=best();$('qs1').textContent=qok;$('qs2').textContent=qbad;$('qs3').textContent=b==null?'–':b+'/'+Q.length;
+ if(qi>=Q.length){if(b==null||qok>b){S.set('best'+cur.n,qok);$('qs3').textContent=qok+'/'+Q.length;prog()}const r=qok/Q.length;$('quiz').innerHTML=`<p class="qq">Ai răspuns corect la ${qok} din ${Q.length}.</p><p>${r>=.85?'Excelent, capitolul e stăpânit.':r>=.6?'Bine. Mai treci o dată prin Hărți și Flashcards.':'Reia tabul Învață, apoi încearcă din nou.'}</p><div class="row"><button class="btn p" id="qre">Reia testul</button></div>`;$('qre').onclick=()=>{qi=0;qok=0;qbad=0;qdraw()};return}
+ const q=Q[qi];qans=false;$('quiz').innerHTML=`<div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div><div class="mut">Întrebarea ${qi+1} din ${Q.length}</div><p class="qq">${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div><div id="qx"></div>`}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||qans)return;qans=true;const q=cur.quiz[qi],j=+b.dataset.j;
+ $('quiz').querySelectorAll('.opt').forEach((o,k)=>{if(k===q[2])o.classList.add('good');else if(k===j)o.classList.add('wrong')});
+ j===q[2]?qok++:qbad++;$('qs1').textContent=qok;$('qs2').textContent=qbad;
+ $('qx').innerHTML=`<div class="expl"><b style="color:var(--${j===q[2]?'ok':'bad'})">${j===q[2]?'Corect.':'Greșit.'}</b> ${q[3]}</div><div class="row"><button class="btn p" id="qn">${qi===cur.quiz.length-1?'Vezi rezultatul':'Următoarea'}</button></div>`;
+ $('qn').onclick=()=>{qi++;qdraw()};$('qn').focus()});
+
+function prog(){const d=Object.values(S.get('done'+cur.n,{})).filter(Boolean).length,b=best(),L=cur.lessons.length,Q=cur.quiz.length;const pct=Math.round((d/L*0.6+(b||0)/Q*0.4)*100);$('pbar').style.width=pct+'%';$('ptxt').textContent=`Progres capitol: ${pct}% · ${d}/${L} lecții · test ${b==null?'nedat':b+'/'+Q}`}
+
+function route(){const m=/^c(\d+)-([a-z]+)$/.exec(location.hash.slice(1))||[];const n=+m[1]||S.get('last',1);const ch=DATA.find(c=>c.n===n)||DATA[0];tab=TABS.includes(m[2])?m[2]:'invata';
+ if(ch!==cur){cur=ch;S.set('last',ch.n);renderChapter()}
+ document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===tab));
+ document.querySelectorAll('#tabs [data-t]').forEach(a=>{a.href=`#c${cur.n}-${a.dataset.t}`;if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});
+route();
+}
+
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body>
+</html>

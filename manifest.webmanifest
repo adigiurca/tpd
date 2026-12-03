@@ -1,0 +1,28 @@
+{
+ "name": "TPD pe capitole",
+ "short_name": "TPD",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#13212e",
+ "theme_color": "#13212e",
+ "lang": "ro",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

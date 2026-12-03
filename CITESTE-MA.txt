@@ -1,0 +1,29 @@
+TPD pe capitole – aplicație de învățat (cap. 1–3)
+=================================================
+
+Ce e în folder
+- index.html            aplicația întreagă (un singur fișier)
+- manifest.webmanifest  numele și iconița pentru „Adaugă pe ecranul principal”
+- sw.js                 o face să meargă și fără internet, după prima deschidere
+- icon-*.png            iconițele
+
+VARIANTA 1 – pe iPhone, ca aplicație (recomandat)
+iPhone nu poate rula un fișier .html descărcat (în Fișiere nu pornesc butoanele).
+Trebuie pus o dată pe un site gratuit, apoi oricine îl instalează din Safari.
+
+Cu GitHub Pages (gratuit, ~3 minute):
+1. Pe github.com: New repository, de ex. „tpd”, Public.
+2. „uploading an existing file” → tragi TOATE fișierele din acest folder → Commit.
+3. Settings → Pages → Source: „Deploy from a branch”, Branch: main, folder / (root) → Save.
+4. După 1–2 minute apare adresa: https://NUMELE-TAU.github.io/tpd/
+5. Trimiți adresa. Pe iPhone: deschide în Safari → butonul Partajare →
+   „Adaugă pe ecranul principal”. Apare iconița TPD și se deschide pe tot ecranul,
+   ca o aplicație. După prima deschidere merge și fără internet.
+
+Alternativă fără cont GitHub: app.netlify.com/drop – tragi folderul în pagină.
+
+VARIANTA 2 – pe calculator
+Dublu-click pe index.html. Merge direct în browser, fără internet
+(fonturile se înlocuiesc cu cele de sistem).
+
+Progresul (lecții bifate, cel mai bun scor) se salvează pe fiecare dispozitiv în parte.
