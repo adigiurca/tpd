@@ -1,30 +1,19 @@
-TPD pe capitole – aplicație de învățat, capitolele 1–10
-După „Tehnologia protezelor dentare, vol. I – Proteze unidentare” (Negruțiu și colab.)
-=====================================================================================
+Protetică fixă (după tratatul coordonat de D. Bratu) – aplicație de învățat, 28 de capitole
+=========================================================================================
 
-Ce e în folder
-- index.html            aplicația întreagă (toate cele 10 capitole, un singur fișier)
-- manifest.webmanifest  numele și iconița pentru „Adaugă pe ecranul principal”
-- sw.js                 o face să meargă și fără internet, după prima deschidere
-- icon-*.png            iconițele
+Fișierele: index.html (toată aplicația), manifest.webmanifest, sw.js (merge offline), icon-*.png.
 
-PUBLICARE PE NETLIFY (gratuit, ~2 minute)
-1. Dezarhivează TPD-app.zip. Rezultă folderul „tpd-app”.
-2. Intră pe https://app.netlify.com/drop și autentifică-te (cont gratuit, merge cu Google sau GitHub).
-3. Trage FOLDERUL „tpd-app” în pagină. Netlify îți dă imediat o adresă de forma
-   https://ceva-aleator.netlify.app
-4. Opțional: Site configuration → Change site name, ca să ai de ex. https://tpd-umft.netlify.app
-5. Pentru o versiune nouă: în site → Deploys → trage din nou folderul actualizat.
+ACTUALIZARE PE GITHUB PAGES (dacă ai deja site-ul cu varianta veche)
+1. Repo → Add file → Upload files.
+2. Trage TOATE fișierele din acest folder (nu folderul, nu arhiva) → Commit changes.
+   Fișierele cu același nume le înlocuiesc pe cele vechi.
+3. Tab-ul Actions: aștepți „pages build and deployment” verde (1–2 min).
+4. Pe iPhone: deschizi aplicația o dată cu internet, o închizi complet și o redeschizi.
 
-Fără cont, Netlify Drop publică și așa, dar site-ul se șterge după o oră dacă nu-l revendici.
+PRIMA PUBLICARE
+- GitHub Pages: repo public → upload fișiere → Settings → Pages → Branch main, / (root).
+- Sau Netlify: app.netlify.com/drop → tragi folderul.
+Pe iPhone: Safari → Partajare → „Adaugă pe ecranul principal”.
 
-PE IPHONE, CA APLICAȚIE
-Deschide adresa în Safari → butonul Partajare → „Adaugă pe ecranul principal”.
-Apare iconița TPD și se deschide pe tot ecranul. După prima deschidere merge și fără internet.
-(Pe Android: Chrome → meniul ⋮ → „Instalează aplicația” / „Adaugă pe ecranul de pornire”.)
-
-PE CALCULATOR
-Dublu-click pe index.html merge direct în browser, și fără internet.
-
-Progresul (lecții bifate, cel mai bun scor la test) se salvează pe fiecare dispozitiv în parte.
-Explicațiile și trucurile de memorare sunt simplificări pentru învățat; la examen contează textul cărții.
+Progresul (lecții bifate, cel mai bun scor) se salvează pe fiecare dispozitiv.
+Câteva tabele din carte erau ilizibile în scanare și au fost omise; la examen contează textul cărții.
