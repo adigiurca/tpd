@@ -1,4 +1,4 @@
-Protetică fixă (după tratatul coordonat de D. Bratu) – aplicație de învățat, 28 de capitole
+Protetică fixă – aplicație de învățat: Bratu (28 de capitole) + Negruțiu (10 capitole), cu comutator sus în dreapta
 =========================================================================================
 
 Fișierele: index.html (toată aplicația), manifest.webmanifest, sw.js (merge offline), icon-*.png.
