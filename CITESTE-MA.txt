@@ -1,19 +1,16 @@
-Protetică fixă – aplicație de învățat: Bratu (28 de capitole) + Negruțiu (10 capitole), cu comutator sus în dreapta
-=========================================================================================
+LP 10 TPD – test grilă și sinteză (aplicație + PDF)
+===================================================
 
-Fișierele: index.html (toată aplicația), manifest.webmanifest, sw.js (merge offline), icon-*.png.
+Conținut: index.html (aplicația), LP10-TPD-sinteza-si-test.pdf, manifest.webmanifest, sw.js (merge offline), icon-*.png.
 
-ACTUALIZARE PE GITHUB PAGES (dacă ai deja site-ul cu varianta veche)
+PE ACELAȘI SITE GITHUB PAGES CU APLICAȚIA DE PROTETICĂ (recomandat)
 1. Repo → Add file → Upload files.
-2. Trage TOATE fișierele din acest folder (nu folderul, nu arhiva) → Commit changes.
-   Fișierele cu același nume le înlocuiesc pe cele vechi.
-3. Tab-ul Actions: aștepți „pages build and deployment” verde (1–2 min).
-4. Pe iPhone: deschizi aplicația o dată cu internet, o închizi complet și o redeschizi.
+2. Trage FOLDERUL „lp10-tpd” întreg (GitHub păstrează folderul) → Commit changes.
+3. După 1–2 minute: https://NUMELE-TAU.github.io/NUMELE-REPO/lp10-tpd/
+   PDF-ul: …/lp10-tpd/LP10-TPD-sinteza-si-test.pdf (și butonul „PDF” din aplicație).
+Aplicația de protetică de la rădăcina repo-ului nu e afectată.
 
-PRIMA PUBLICARE
-- GitHub Pages: repo public → upload fișiere → Settings → Pages → Branch main, / (root).
-- Sau Netlify: app.netlify.com/drop → tragi folderul.
-Pe iPhone: Safari → Partajare → „Adaugă pe ecranul principal”.
+CA SITE SEPARAT
+Repo nou → urci fișierele din acest folder la rădăcină → Settings → Pages → Branch main, / (root).
 
-Progresul (lecții bifate, cel mai bun scor) se salvează pe fiecare dispozitiv.
-Câteva tabele din carte erau ilizibile în scanare și au fost omise; la examen contează textul cărții.
+PE IPHONE: Safari → Partajare → „Adaugă pe ecranul principal”.
