@@ -1,4 +1,4 @@
-Protetică fixă – aplicație de învățat: Bratu (28 cap.), Negruțiu (10 cap.) și Laborator (LP 10), cu comutator sus în dreapta
+Protetică fixă – aplicație de învățat: Bratu (28 cap.), Negruțiu (10 cap.) și Laborator (LP 10, LP 11), cu comutator sus în dreapta
 =========================================================================================
 
 Fișierele: index.html (toată aplicația), manifest.webmanifest, sw.js (merge offline), icon-*.png.
